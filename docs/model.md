@@ -1,0 +1,33 @@
+# Model and methods (detailed)
+
+Detailed description accompanying the manuscript *Residual disease and field cancerization as sources of locoregional recurrence after resection of head and neck cancer* (Abubakar and Haeno, in preparation). Section numbers match the Supplementary Methods.
+
+## S1. Model
+
+**Tissue and carcinogenesis.** The epithelium was represented as a 50 × 50 lattice (2,500 cells) evolving as a spatial death-birth Moran process with turnover rate d = 2 per cell per month. Normal cells (type 0) acquire a first premalignant alteration (type 1) and then a second (type S-1) with probability 10⁻³ per division each; the premalignant types carry proliferative advantages of 2% and 4% (r₁ = 1.02, r₂ = 1.04), within the 1-5% estimated for TP53 and NOTCH1 mutant clones in normal epithelium. A dividing type S-1 cell gives rise to a malignant cell with probability μ₃ per division. Malignant lineages grow as a branching process with birth rate 2g and death rate g, where g = ln 2 / T₂ and T₂ is the tumour volume doubling time, so tumour growth is set by doubling time rather than by tissue turnover.
+
+**Primary tumour and surgery.** The primary tumour is the first malignant lineage to reach 5,000 cells; it then grows deterministically to 10⁹ cells, the clinical detection size, while the surrounding tissue continues to evolve and new malignant clones may arise. At surgery, all lattice sites within radius R cells of the primary tumour's origin are excised and replaced by normal cells. Malignant clones outside this radius persist as synchronous microscopic foci.
+
+**Residual disease.** With probability π, surgery leaves a residual clone whose size n varies between patients, log₁₀ n ~ Normal(m, s), and logit(πᵢ) = β₀ + xᵢᵀβ. The time for a residual clone to regrow to 10⁹ cells follows from branching-process theory: the clone's long-run size is W ~ Gamma(Binomial(n, 1/2), 2) and the regrowth time is ln(10⁹/W)/g, with the deterministic value ln(10⁹/n)/g for n ≥ 5,000.
+
+**Recurrence.** A locoregional recurrence is the first clone, residual or field-derived, to reach 10⁹ cells. Because the residual clone and the field evolve independently, recurrence-free survival factorises as Sᵢ(t) = S_F(t; T₂, μ₃, R) × [1 − πᵢ F_R(t; T₂, m, s)], where S_F is obtained by simulation and F_R analytically. Distant recurrence and death are independent competing events; their survival is estimated within each cohort by Kaplan-Meier with delayed entry, so that model-implied cumulative incidence of locoregional recurrence can be compared with Aalen-Johansen estimates.
+
+## S2. Simulation and interpolation
+
+Field survival curves were computed on a grid of 396 points: doubling times of 8, 10, 12, 15, 25, 40, 60, 90, 140, 220 and 365 days; log₁₀ μ₃ from −7.5 to −3.5 in steps of 0.5; and R of 0, 5, 10 and 20 cells. Each point used 1,000 independent simulated fields with one patient per field. Head and neck fits used the 256 points with doubling times of 8-90 days and log₁₀ μ₃ of −7 to −3.5; NSCLC and thyroid fits used all 396. Simulations used an exact Gillespie algorithm, with waiting times drawn in bulk while no malignant cells were present (a gamma sum during initiation; a Poisson count with a Beta-distributed first event in the bounded growth and follow-up windows) and a skip over homogeneous normal tissue; both shortcuts are exact. Between grid points, logit S_F was interpolated multilinearly in log doubling time, log₁₀ μ₃ and R. Grid simulations and bootstrap refits were run on a computing cluster; results agreed with local runs to within 1.4 × 10⁻¹⁴ where the same seeds were used.
+
+## S3. Likelihood and uncertainty
+
+For each grid point we maximised the cause-specific censored-data likelihood for locoregional recurrence, conditional on being event-free at 3 months, over the residual-disease parameters (β, m, s) by Nelder-Mead with a wide initial simplex; coefficients were bounded through β = 8·tanh(x/8). The best grid point was taken as the estimate. For the parametric bootstrap, each of 200 replicates simulated a cohort from the fitted model (fresh field simulations, branching-process residual regrowth, the observed covariates and the observed censoring and competing-event pattern) and refitted it with the full procedure. Likelihood-ratio confidence sets were rejected because the deviance of the generating point exceeded the nominal χ² threshold (7.81) in 68% of model A and 64% of model C replicates; we report percentile intervals, whose own coverage was not verified (Supplementary Table S5).
+
+## S4. Validation of the simulator
+
+The core simulator reproduced analytic fixation probabilities in non-spatial and spatial settings, the extinction probability of malignant clones, and the output of the original C++ code under the same settings. The extended model passed 11 of 11 consistency checks, including exact homogeneous-tissue skipping, exact deterministic regrowth of large residual clones, the extinction probability of small residual clones, unbiasedness under field reuse and horizon truncation, and agreement of the observation model with Aalen-Johansen estimates (Supplementary Table S9).
+
+## S5. Note on the 2023 model
+
+While re-implementing the 2023 model (Abubakar, Takaki and Haeno, Front Oncol 2023;13:1116210) we found an error in its non-spatial update rule: when a type 0 cell replaced a dying type 1 cell, the code used the frequency of type S-1 cells instead of type 1 cells. We confirmed this by compiling and running the published code, in which the fixation probability of a type 1 clone was 1.0 regardless of its fitness (Supplementary Table S9). The error affects the non-spatial results (Figures 2-3 of the 2023 paper) but not the spatial fits (Table 1 of that paper). The 2023 fits also implied tumour doubling times of about 5 days, which prevented recurrences earlier than about 4.5 months; the present model uses the corrected update rule and sets tumour growth by a doubling time estimated from the data.
+
+## S6. Adjuvant radiotherapy in TCGA
+
+TCGA radiotherapy records include salvage treatment: in head and neck cancer, 31 records start after the recurrence date. A course was classified as adjuvant if it started 0-180 days after diagnosis and before any recurrence, or was labelled adjuvant without a start date; courses with neither a date nor a label were classified as unknown. The unknown group was enriched for recurrence (15 of 23 patients in the full head and neck cohort), consistent with undated salvage treatment, and entered models only as a nuisance indicator. In thyroid cancer, the variable mostly records radioactive iodine.

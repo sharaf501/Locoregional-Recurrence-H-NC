@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the associated papers."
+title: "fieldrec: residual disease and field cancerization as sources of locoregional recurrence"
+authors:
+  - family-names: Abubakar
+    given-names: Sharafudeen Dahiru
+  - family-names: Haeno
+    given-names: Hiroshi
+license: MIT
+version: 1.0.0
+date-released: 2026-12-11
+references:
+  - type: article
+    title: "Computational modeling of locoregional recurrence with spatial structure identifies tissue-specific carcinogenic profiles"
+    authors:
+      - family-names: Abubakar
+        given-names: Sharafudeen Dahiru
+      - family-names: Takaki
+        given-names: Mitsuaki
+      - family-names: Haeno
+        given-names: Hiroshi
+    journal: "Frontiers in Oncology"
+    volume: 13
+    start: 1116210
+    year: 2023
+    doi: 10.3389/fonc.2023.1116210

@@ -1,0 +1,3 @@
+N=20 r1=1.00 reps=20000 fixation=1.00000
+N=20 r1=0.90 reps=20000 fixation=1.00000
+N=20 r1=0.75 reps=20000 fixation=1.00000
