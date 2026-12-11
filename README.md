@@ -104,4 +104,4 @@ See [`CITATION.cff`](CITATION.cff). Until the paper is published, please cite th
 
 ## Acknowledgement of AI assistance
 
-The Python implementation, validation and analysis scripts were written with the help of Claude (Anthropic) and reviewed by the authors, who take responsibility for the code.
+The analysis scripts were validated and debugged with the help of Claude (Anthropic) and reviewed by the authors, who take responsibility for the code.
